@@ -1,0 +1,206 @@
+/* ------------------------------------------------------------
+ 🌈 Import TailwindCSS
+------------------------------------------------------------ */
+@import "tailwindcss";
+
+/* ------------------------------------------------------------
+ 🎨 Custom Theme Setup & Animations
+------------------------------------------------------------ */
+@theme {
+  /* ✅ Base Color Variables (dynamic, change with theme)
+     Ye variables actual colors nahi hain — 
+     ye theme ke andar defined values ko connect karte hain (light/dark mode ke hisaab se) */
+
+  --color-border: hsl(var(--border)); /* Border ka color */
+  --color-background: hsl(var(--background)); /* Page background color */
+  --color-foreground: hsl(var(--foreground)); /* Text color */
+
+  --color-primary: hsl(
+    var(--primary)
+  ); /* Main accent color (buttons, links, highlights) */
+  --color-primary-foreground: hsl(
+    var(--primary-foreground)
+  ); /* Primary ke upar likhne wala text color */
+
+  --color-card: hsl(var(--card)); /* Card background color */
+
+  /* ✅ Animation variables (shortcut to use keyframes easily in Tailwind) */
+
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-pulse-subtle: pulse-subtle 4s ease-in-out infinite;
+  --animate-fade-in: fade-in 0.7s ease-out forwards;
+  --animate-fade-in-delay-1: fade-in 0.7s ease-out 0.2s forwards;
+  --animate-fade-in-delay-2: fade-in 0.7s ease-out 0.4s forwards;
+  --animate-fade-in-delay-3: fade-in 0.7s ease-out 0.6s forwards;
+  --animate-fade-in-delay-4: fade-in 0.7s ease-out 0.8s forwards;
+  --animate-meteor: meteor 5s linear infinite;
+
+  /* 🌊 Float animation — element ko halki upar-niche movement deta hai */
+  @keyframes float {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-10px);
+    }
+  }
+
+  /* 💫 Pulse animation — halka sa opacity blink (breathing effect) */
+  @keyframes pulse-subtle {
+    0%,
+    100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.8;
+    }
+  }
+
+  /* ✨ Fade-in animation — element appear hota hai with soft motion */
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* ☄️ Meteor animation — shooting star effect */
+  @keyframes meteor {
+    0% {
+      transform: rotate(215deg) translateX(0);
+      opacity: 1;
+    }
+    70% {
+      opacity: 1;
+    }
+    100% {
+      transform: rotate(215deg) translateX(-500px);
+      opacity: 0;
+    }
+  }
+}
+
+/* ------------------------------------------------------------
+ 🌓 Theme Colors (Light & Dark Mode)
+------------------------------------------------------------ */
+@layer base {
+  /* 🌞 LIGHT THEME (Default mode)
+     Ye root pe set hoti hai, jab dark class active nahi hoti */
+  :root {
+    @theme {
+      --background: 350 50% 97%;
+      --foreground: 345 25% 20%;
+      --card: 0 0% 100%;
+      --primary: 346 77% 32%;
+      --primary-foreground: 0 0% 100%;
+      --border: 345 40% 90%; /* white */
+    }
+  }
+
+  /* 🌚 DARK THEME
+     Jab body ya html pe "dark" class lagi hoti hai, ye values apply hoti hain */
+  .dark {
+    /* 🌙 DARK THEME COLORS */
+    --background: 345 25% 6%; /* Deep wine-black background */
+    --foreground: 345 30% 90%; /* Main light text */
+    --card: 345 25% 10%; /* Slightly lighter card */
+    --primary: 345 70% 65%; /* Rosy accent */
+    --primary-foreground: 0 0% 100%; /* White text on primary bg */
+    --border: 345 20% 20%; /* Subtle rosy border */
+
+  }
+
+  /* ✨ Apply border color globally to all elements */
+  * {
+    @apply border-border;
+  }
+
+  /* 🌐 Enable smooth scroll behavior */
+  html {
+    @apply scroll-smooth;
+  }
+
+  /* 🧠 Body basic styling for both modes
+     bg and text color change dynamically when theme toggles */
+  body {
+    @apply bg-background text-foreground transition-colors duration-300;
+    font-feature-settings: "rlig" 1, "calt" 1; /* Smooth text rendering */
+  }
+}
+
+/* ------------------------------------------------------------
+ ⚙️ Utility Classes (Custom Tailwind helpers)
+------------------------------------------------------------ */
+
+/* 📦 Responsive container for layout alignment */
+@utility container {
+  margin-inline: auto;
+  padding-inline: 2rem;
+
+  @media (width >= 640px) {
+    max-width: 640px;
+  }
+  @media (width >= 768px) {
+    max-width: 768px;
+  }
+  @media (width >= 1024px) {
+    max-width: 1024px;
+  }
+  @media (width >= 1280px) {
+    max-width: 1280px;
+  }
+  @media (width >= 1400px) {
+    max-width: 1400px;
+  }
+}
+
+/* 🌟 Adds a glowing shadow to text */
+@utility text-glow {
+  @apply relative;
+  text-shadow: 0 0 10px rgba(167, 139, 250, 0.5);
+}
+
+/* 🃏 Slight zoom and shadow on hover for cards */
+@utility card-hover {
+  @apply transition-transform duration-300 hover:scale-[1.02] hover:shadow-lg;
+}
+
+/* 🌈 Adds gradient-like border around elements */
+@utility gradient-border {
+  @apply relative rounded-md;
+  background: linear-gradient(to right, hsl(var(--card)), hsl(var(--card)));
+  background-clip: padding-box;
+  border: 1px solid transparent;
+}
+
+/* 🚀 Stylish glowing button with hover animation */
+@utility cosmic-button {
+  @apply px-6 py-2 rounded-full bg-primary text-primary-foreground font-medium 
+         transition-all duration-300 hover:shadow-[0_0_10px_rgba(139,92,246,0.5)]
+         hover:scale-105 active:scale-95;
+}
+
+/* ⭐ Star element for backgrounds (tiny glowing dots) */
+@utility star {
+  @apply absolute rounded-full bg-white;
+  box-shadow: 0 0 10px 2px rgba(255, 255, 255, 0.4);
+}
+
+/* ☄️ Meteor element (white trail shooting effect) */
+@utility meteor {
+  @apply absolute bg-linear-to-r from-white via-white to-transparent rounded-full;
+  box-shadow: 0 0 10px 5px rgba(255, 255, 255, 0.3);
+}
+
+/* 🧍‍♀️ Root app container - centers everything */
+#root {
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 0;
+  text-align: center;
+}
